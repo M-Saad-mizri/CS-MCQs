@@ -1,12 +1,12 @@
 // QuickFacts CS MCQs Service Worker for PWA Offline Support & Chrome Installation
-const CACHE_NAME = 'quickfacts-mcqs-pwa-v2';
+const CACHE_NAME = 'quickfacts-mcqs-pwa-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './styleMCQs.css',
-  './appMCQs.js',
-  './questionsMCQs.js',
-  './googleDriveSync.js',
+  './styleMCQs.css?v=20261205',
+  './appMCQs.js?v=20261205',
+  './questionsMCQs.js?v=20261205',
+  './googleDriveSync.js?v=20261205',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -39,12 +39,14 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch Event - Network first with cache fallback strategy
+// Fetch Event - Network first (revalidated) with cache fallback strategy
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const responseToCache = networkResponse.clone();

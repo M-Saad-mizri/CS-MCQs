@@ -1,7 +1,7 @@
 // QuickFacts & MCQ Practice Portal - Application Core Logic
 
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("🚀 QuickFacts MCQs Build Commit: 576bd73 (Latest Deploy)");
+  console.log("🚀 QuickFacts MCQs Build: 2026-12-05 (BPSC Upgraded Bank - 9 Subjects / 2,438 MCQs)");
   // --- APPLICATION STATE ---
   let state = {
     activeSubject: "Computer Networking",
@@ -2662,8 +2662,11 @@ Instructions:
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then(reg => console.log('QuickFacts MCQs PWA registered:', reg.scope))
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then(reg => {
+          console.log('QuickFacts MCQs PWA registered:', reg.scope);
+          reg.update().catch(() => {});
+        })
         .catch(err => console.log('QuickFacts MCQs SW registration failed:', err));
     });
   }
