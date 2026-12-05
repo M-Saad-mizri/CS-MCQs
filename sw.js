@@ -1,5 +1,5 @@
 // QuickFacts CS MCQs Service Worker for PWA Offline Support & Chrome Installation
-const CACHE_NAME = 'quickfacts-mcqs-pwa-v1';
+const CACHE_NAME = 'quickfacts-mcqs-pwa-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
